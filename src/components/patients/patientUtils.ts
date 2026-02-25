@@ -1,6 +1,6 @@
 export const statusColors = {
   "active": "bg-emerald-500/10 text-emerald-700 border-emerald-200",
-  "inactive": "bg-red-500/10 text-red-700 border-red-200",
+  "inactive": "bg-storge-urgent-alert/10 text-storge-urgent-alert border-storge-urgent-alert/20",
   "deceased": "bg-gray-500/10 text-gray-700 border-gray-200"
 };
 

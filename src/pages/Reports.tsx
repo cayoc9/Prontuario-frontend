@@ -11,7 +11,7 @@ import { useReports } from "@/hooks/useReports";
 const statusColors = {
   "Disponível": "bg-emerald-500/10 text-emerald-700 border-emerald-200",
   "Processando": "bg-amber-500/10 text-amber-700 border-amber-200",
-  "Erro": "bg-red-500/10 text-red-700 border-red-200"
+  "Erro": "bg-storge-urgent-alert/10 text-storge-urgent-alert border-storge-urgent-alert/20"
 };
 
 export default function Reports() {
@@ -145,10 +145,10 @@ export default function Reports() {
         <Card>
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
             <CardTitle className="text-sm font-medium">Receita Total</CardTitle>
-            <DollarSign className="h-4 w-4 text-green-600" />
+            <DollarSign className="h-4 w-4 text-primary" />
           </CardHeader>
           <CardContent>
-            <div className="text-2xl font-bold text-green-600">
+            <div className="text-2xl font-bold text-primary">
               {formatCurrency(reportData.financial.total_revenue)}
             </div>
             <p className="text-xs text-muted-foreground">

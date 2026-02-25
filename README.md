@@ -1,6 +1,6 @@
-# AmazHealth Frontend
+# Storge Care Frontend
 
-Frontend React + Vite do AmazHealth.
+Frontend React + Vite do Storge Care.
 
 ## Visão geral
 - App web para o fluxo hospitalar.
@@ -18,12 +18,12 @@ Use os dois repositórios juntos sem conflito:
 
 1. Suba backend + banco no repositório de backend:
 ```bash
-docker compose -f AmazHealth-backend/docker/docker-compose.yml up --build
+docker compose -f StorgeCare-backend/docker/docker-compose.yml up --build
 ```
 
 2. Em outro terminal, suba **apenas** o frontend dev:
 ```bash
-docker compose -f AmazHealth/docker-compose.yml --profile dev up web-dev
+docker compose -f StorgeCare/docker-compose.yml --profile dev up web-dev
 ```
 
 3. Acesse:

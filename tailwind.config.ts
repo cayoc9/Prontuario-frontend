@@ -19,6 +19,45 @@ export default {
 		},
 		extend: {
 			colors: {
+				/* Storge Brand Colors - Semantic Design Tokens */
+				storge: {
+					/* Primary actions (buttons, links, CTAs) */
+					primary: {
+						DEFAULT: 'hsl(var(--storge-primary))',
+						hover: 'hsl(var(--storge-primary-hover))',
+						foreground: 'hsl(0 0% 98%)'
+					},
+					/* Secondary elements (badges, info cards) */
+					secondary: {
+						DEFAULT: 'hsl(var(--storge-secondary))',
+						hover: 'hsl(var(--storge-secondary-hover))',
+						foreground: 'hsl(349 70% 20%)'
+					},
+					/* Backgrounds (cards, sections, light accents) */
+					background: {
+						light: 'hsl(var(--storge-bg-light))',
+						lighter: 'hsl(var(--storge-bg-lighter))',
+						neutral: 'hsl(var(--storge-bg-neutral))'
+					},
+					/* Burgundy - Texts, titles, and highlights */
+					burgundy: {
+						DEFAULT: 'hsl(var(--storge-burgundy))',
+						hover: 'hsl(var(--storge-burgundy-hover))'
+					},
+					/* Urgency & Medical Alerts (use sparingly!) */
+					urgent: {
+						intense: 'hsl(var(--storge-red-intense))',
+						alert: 'hsl(var(--storge-red-alert))',
+						foreground: 'hsl(0 0% 98%)'
+					},
+					/* Text colors */
+					text: {
+						DEFAULT: 'hsl(var(--storge-text))',
+						secondary: 'hsl(var(--storge-text-secondary))'
+					},
+					/* Borders */
+					border: 'hsl(var(--storge-border))'
+				},
 				border: 'hsl(var(--border))',
 				input: 'hsl(var(--input))',
 				ring: 'hsl(var(--ring))',

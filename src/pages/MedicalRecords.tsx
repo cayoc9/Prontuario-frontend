@@ -1,5 +1,5 @@
-import { useState, useEffect } from "react";
-import { FileText, Plus, Search, User, Calendar, Eye, Download, Edit, AlertTriangle, Heart, Activity } from "lucide-react";
+import React, { useState, useEffect } from "react";
+import { FileText, Plus, Search, User, Calendar, Eye, Download, Edit, AlertTriangle, Heart, Activity, ChevronDown, ChevronRight } from "lucide-react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -13,9 +13,9 @@ import { useMedicalRecords } from "@/hooks/useMedicalRecords";
 
 const statusColors = {
   "consultation": "bg-blue-500/10 text-blue-700 border-blue-200",
-  "examination": "bg-green-500/10 text-green-700 border-green-200", 
+  "examination": "bg-primary/10 text-primary border-primary/20",
   "procedure": "bg-yellow-500/10 text-yellow-700 border-yellow-200",
-  "surgery": "bg-red-500/10 text-red-700 border-red-200",
+  "surgery": "bg-storge-urgent-alert/10 text-storge-urgent-alert border-storge-urgent-alert/20",
   "discharge": "bg-gray-500/10 text-gray-700 border-gray-200"
 };
 
@@ -32,6 +32,7 @@ export default function MedicalRecords() {
   const [searchTerm, setSearchTerm] = useState("");
   const [typeFilter, setTypeFilter] = useState("all");
   const [isFormOpen, setIsFormOpen] = useState(false);
+  const [expandedPatients, setExpandedPatients] = useState<Set<string>>(new Set());
 
   useEffect(() => {
     document.title = "Prontuários Médicos | Gestão de Prontuários";
@@ -39,17 +40,61 @@ export default function MedicalRecords() {
     if (meta) meta.setAttribute('content', 'Gestão de prontuários médicos: registros, consultas e histórico médico');
   }, []);
 
-  const filteredRecords = records.filter(record => {
-    const patientName = record.patient ? `${record.patient.first_name} ${record.patient.last_name}` : '';
-    const doctorName = record.doctor ? `${record.doctor.first_name} ${record.doctor.last_name}` : '';
-    const matchesSearch = patientName.toLowerCase().includes(searchTerm.toLowerCase()) ||
-                         doctorName.toLowerCase().includes(searchTerm.toLowerCase()) ||
-                         record.diagnosis?.toLowerCase().includes(searchTerm.toLowerCase()) ||
-                         record.chief_complaint?.toLowerCase().includes(searchTerm.toLowerCase());
-    const matchesType = typeFilter === "all" || record.record_type === typeFilter;
-    
-    return matchesSearch && matchesType;
+  // Agrupar registros por paciente
+  const groupedByPatient = records.reduce((acc, record) => {
+    const patientId = record.patient_id;
+    if (!acc[patientId]) {
+      acc[patientId] = {
+        patient: record.patient,
+        records: []
+      };
+    }
+    acc[patientId].records.push(record);
+    // Ordenar por data (mais recente primeiro)
+    acc[patientId].records.sort((a, b) =>
+      new Date(b.record_date).getTime() - new Date(a.record_date).getTime()
+    );
+    return acc;
+  }, {} as Record<string, { patient: any; records: typeof records }>);
+
+  // Filtrar pacientes agrupados
+  const filteredGroups = Object.entries(groupedByPatient).filter(([_, data]) => {
+    const patientName = data.patient ? `${data.patient.first_name} ${data.patient.last_name}` : '';
+    const hasMatchingRecord = data.records.some(record => {
+      const doctorName = record.doctor ? `${record.doctor.first_name} ${record.doctor.last_name}` : '';
+      return patientName.toLowerCase().includes(searchTerm.toLowerCase()) ||
+             doctorName.toLowerCase().includes(searchTerm.toLowerCase()) ||
+             record.diagnosis?.toLowerCase().includes(searchTerm.toLowerCase()) ||
+             record.chief_complaint?.toLowerCase().includes(searchTerm.toLowerCase());
+    });
+    const hasMatchingType = data.records.some(record =>
+      typeFilter === "all" || record.record_type === typeFilter
+    );
+
+    return hasMatchingRecord && hasMatchingType;
   });
+
+  // Filtrar registros dentro de grupos
+  const getFilteredRecords = (patientRecords: typeof records) => {
+    return patientRecords.filter(record => {
+      if (typeFilter !== "all" && record.record_type !== typeFilter) {
+        return false;
+      }
+      return true;
+    });
+  };
+
+  const toggleExpand = (patientId: string) => {
+    setExpandedPatients(prev => {
+      const newSet = new Set(prev);
+      if (newSet.has(patientId)) {
+        newSet.delete(patientId);
+      } else {
+        newSet.add(patientId);
+      }
+      return newSet;
+    });
+  };
 
   const stats = {
     total: records.length,
@@ -193,10 +238,13 @@ export default function MedicalRecords() {
             </CardContent>
           </Card>
 
-          {/* Medical Records Table */}
+          {/* Medical Records Table - Agrupada por Paciente */}
           <Card>
             <CardHeader>
-              <CardTitle>Prontuários Médicos</CardTitle>
+              <CardTitle>Prontuários Médicos por Paciente</CardTitle>
+              <p className="text-sm text-muted-foreground">
+                Clique em "Ver mais" para expandir o histórico completo do paciente
+              </p>
             </CardHeader>
             <CardContent>
               <div className="overflow-x-auto">
@@ -204,79 +252,115 @@ export default function MedicalRecords() {
                   <TableHeader>
                     <TableRow>
                       <TableHead>Paciente</TableHead>
-                      <TableHead>Médico Responsável</TableHead>
-                      <TableHead>Tipo de Registro</TableHead>
+                      <TableHead>Médico</TableHead>
+                      <TableHead>Tipo</TableHead>
                       <TableHead>Queixa Principal</TableHead>
                       <TableHead>Diagnóstico</TableHead>
-                      <TableHead>Data do Registro</TableHead>
+                      <TableHead>Data</TableHead>
                       <TableHead>Ações</TableHead>
                     </TableRow>
                   </TableHeader>
                   <TableBody>
-                    {filteredRecords.map((record) => {
-                      const patientName = record.patient ? `${record.patient.first_name} ${record.patient.last_name}` : 'Paciente não encontrado';
-                      const doctorName = record.doctor ? `Dr(a). ${record.doctor.first_name} ${record.doctor.last_name}` : 'Médico não encontrado';
-                      
-                      return (
-                        <TableRow key={record.id}>
-                          <TableCell>
-                            <div className="flex items-center gap-3">
-                              <Avatar>
-                                <AvatarFallback>{getInitials(patientName)}</AvatarFallback>
-                              </Avatar>
-                              <div>
-                                <div className="font-semibold">{patientName}</div>
-                                <div className="text-sm text-muted-foreground">
-                                  {record.patient?.patient_code || 'N/A'}
+                    {filteredGroups.map(([patientId, { patient, records: allRecords }]) => {
+                      const filteredRecords = getFilteredRecords(allRecords);
+                      const isExpanded = expandedPatients.has(patientId);
+                      const recordsToShow = isExpanded ? filteredRecords : [filteredRecords[0]];
+                      const hasMoreRecords = filteredRecords.length > 1;
+                      const additionalRecords = filteredRecords.length - 1;
+
+                      return recordsToShow.map((record, index) => {
+                        const patientName = patient ? `${patient.first_name} ${patient.last_name}` : 'Paciente não encontrado';
+                        const doctorName = record.doctor ? `Dr(a). ${record.doctor.first_name} ${record.doctor.last_name}` : 'Médico não encontrado';
+                        const isFirstRecord = index === 0;
+                        const showExpandButton = isFirstRecord && hasMoreRecords;
+
+                        return (
+                          <React.Fragment key={record.id}>
+                            <TableRow className={isFirstRecord ? "" : "bg-muted/30"}>
+                              <TableCell>
+                                <div className="flex items-center gap-3">
+                                  <Avatar>
+                                    <AvatarFallback>{getInitials(patientName)}</AvatarFallback>
+                                  </Avatar>
+                                  <div>
+                                    <div className="font-semibold">{patientName}</div>
+                                    <div className="text-sm text-muted-foreground">
+                                      {record.patient?.patient_code || 'N/A'}
+                                    </div>
+                                  </div>
                                 </div>
-                              </div>
-                            </div>
-                          </TableCell>
-                          <TableCell>
-                            <div>
-                              <div className="font-medium">{doctorName}</div>
-                              <div className="text-sm text-muted-foreground">{record.doctor?.staff_code || 'N/A'}</div>
-                            </div>
-                          </TableCell>
-                          <TableCell>
-                            <Badge 
-                              variant="outline" 
-                              className={statusColors[record.record_type as keyof typeof statusColors]}
-                            >
-                              {statusLabels[record.record_type as keyof typeof statusLabels]}
-                            </Badge>
-                          </TableCell>
-                          <TableCell>
-                            <div className="max-w-48">
-                              <div className="text-sm">{record.chief_complaint || 'Não informado'}</div>
-                            </div>
-                          </TableCell>
-                          <TableCell>
-                            <div className="max-w-48">
-                              <div className="font-medium text-sm">{record.diagnosis || 'Aguardando diagnóstico'}</div>
-                            </div>
-                          </TableCell>
-                          <TableCell>
-                            <div className="flex items-center gap-1 text-sm">
-                              <Calendar className="h-3 w-3" />
-                              {formatDate(record.record_date)}
-                            </div>
-                          </TableCell>
-                          <TableCell>
-                            <div className="flex items-center gap-2">
-                              <Button variant="ghost" size="sm" title="Visualizar">
-                                <Eye className="h-4 w-4" />
-                              </Button>
-                              <Button variant="ghost" size="sm" title="Editar">
-                                <Edit className="h-4 w-4" />
-                              </Button>
-                              <Button variant="ghost" size="sm" title="Download">
-                                <Download className="h-4 w-4" />
-                              </Button>
-                            </div>
-                          </TableCell>
-                        </TableRow>
-                      );
+                              </TableCell>
+                              <TableCell>
+                                <div>
+                                  <div className="font-medium text-sm">{doctorName}</div>
+                                  <div className="text-xs text-muted-foreground">{record.doctor?.staff_code || 'N/A'}</div>
+                                </div>
+                              </TableCell>
+                              <TableCell>
+                                <Badge
+                                  variant="outline"
+                                  className={statusColors[record.record_type as keyof typeof statusColors]}
+                                >
+                                  {statusLabels[record.record_type as keyof typeof statusLabels]}
+                                </Badge>
+                              </TableCell>
+                              <TableCell>
+                                <div className="max-w-48">
+                                  <div className="text-sm">{record.chief_complaint || 'Não informado'}</div>
+                                </div>
+                              </TableCell>
+                              <TableCell>
+                                <div className="max-w-48">
+                                  <div className="font-medium text-sm">{record.diagnosis || 'Aguardando diagnóstico'}</div>
+                                </div>
+                              </TableCell>
+                              <TableCell>
+                                <div className="flex items-center gap-1 text-sm">
+                                  <Calendar className="h-3 w-3" />
+                                  {formatDate(record.record_date)}
+                                </div>
+                              </TableCell>
+                              <TableCell>
+                                <div className="flex items-center gap-2">
+                                  {showExpandButton && !isExpanded && (
+                                    <Button
+                                      variant="ghost"
+                                      size="sm"
+                                      onClick={() => toggleExpand(patientId)}
+                                      className="text-primary hover:text-primary/80"
+                                      title={`Ver ${additionalRecords} prontuário${additionalRecords > 1 ? 's' : ''} mais`}
+                                    >
+                                      <ChevronRight className="h-4 w-4 mr-1" />
+                                      <span className="text-xs">+{additionalRecords} mais</span>
+                                    </Button>
+                                  )}
+                                  {showExpandButton && isExpanded && (
+                                    <Button
+                                      variant="ghost"
+                                      size="sm"
+                                      onClick={() => toggleExpand(patientId)}
+                                      className="text-primary hover:text-primary/80"
+                                      title="Recolher"
+                                    >
+                                      <ChevronDown className="h-4 w-4 mr-1" />
+                                      <span className="text-xs">Recolher</span>
+                                    </Button>
+                                  )}
+                                  <Button variant="ghost" size="sm" title="Visualizar">
+                                    <Eye className="h-4 w-4" />
+                                  </Button>
+                                  <Button variant="ghost" size="sm" title="Editar">
+                                    <Edit className="h-4 w-4" />
+                                  </Button>
+                                  <Button variant="ghost" size="sm" title="Download">
+                                    <Download className="h-4 w-4" />
+                                  </Button>
+                                </div>
+                              </TableCell>
+                            </TableRow>
+                          </React.Fragment>
+                        );
+                      });
                     })}
                   </TableBody>
                 </Table>

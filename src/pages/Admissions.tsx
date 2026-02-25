@@ -98,7 +98,7 @@ export default function Admissions() {
                     <div className="flex justify-between">
                       <span>Status:</span>
                       <span className={`px-2 py-1 rounded text-xs ${
-                        ward.status === 'active' ? 'bg-green-100 text-green-800' : 'bg-red-100 text-red-800'
+                        ward.status === 'active' ? 'bg-primary/10 text-primary' : 'bg-storge-urgent-alert/10 text-storge-urgent-alert'
                       }`}>
                         {ward.status}
                       </span>

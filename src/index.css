@@ -8,46 +8,71 @@ All colors MUST be HSL.
 
 @layer base {
   :root {
-    /* AmazHealth - Paleta Amazônica */
+    /* ============================================
+       STORGE BRAND PALETTE - Design Tokens
+       ============================================ */
+
+    /* Bordô escuro - Textos, títulos e destaques */
+    --storge-burgundy: 347 75% 31%;          /* #8B142B - R139 G20 B43 */
+    --storge-burgundy-hover: 347 75% 24%;    /* #6D0F21 - versão mais escura */
+
+    /* Vermelhos intensos - APENAS urgências/emergências */
+    --storge-red-intense: 349 100% 45%;      /* #E4002B - R228 G0 B43 */
+    --storge-red-alert: 349 70% 50%;         /* #DA274D - R218 G39 B77 */
+
+    /* Rosa Storge - Primary (ações principais, CTAs) */
+    --storge-primary: 349 70% 57%;           /* #DF445F - R223 G68 B95 */
+    --storge-primary-hover: 349 57% 51%;     /* #C9395A - R201 G57 B90 */
+
+    /* Rosa médio - Secondary (infos, badges) */
+    --storge-secondary: 333 79% 86%;         /* #F8BED6 - R248 G190 B214 */
+    --storge-secondary-hover: 334 100% 88%;  /* #FFC4DC - R255 G196 B220 */
+
+    /* Rosa suave - Backgrounds (cards, sections) */
+    --storge-bg-light: 333 71% 93%;          /* #FAE0EE - R250 G224 B238 */
+    --storge-bg-lighter: 333 71% 96%;        /* #FCECF4 - R252 G236 B244 */
+
+    /* Neutros */
+    --storge-text: 220 19% 10%;              /* #111827 */
+    --storge-text-secondary: 220 9% 46%;     /* #6B7280 */
+    --storge-border: 220 6% 88%;             /* #E5E7EB */
+    --storge-bg-neutral: 220 3% 98%;         /* #F9FAFB */
+
+    /* ============================================
+       LEGACY VARIABLES (migrating gradually)
+       ============================================ */
     --background: 0 0% 100%;
-    --foreground: 158 60% 8%;
+    --foreground: 353 60% 8%;
 
     --card: 0 0% 100%;
-    --card-foreground: 158 60% 8%;
+    --card-foreground: 353 60% 8%;
 
     --popover: 0 0% 100%;
-    --popover-foreground: 158 60% 8%;
+    --popover-foreground: 353 60% 8%;
 
-    /* Verde Amazônia como cor primária */
-    --primary: 158 64% 25%;
+    /* Cor primária para texto - NOW uses storge-primary */
+    --primary: var(--storge-primary);
     --primary-foreground: 0 0% 98%;
-    --primary-light: 158 45% 35%;
-    --primary-glow: 158 55% 45%;
 
-    /* Azul Rio como secundária */
-    --secondary: 195 100% 88%;
-    --secondary-foreground: 158 64% 25%;
+    /* Cinza claro como secundária */
+    --secondary: 0 0% 88%;
+    --secondary-foreground: 347 66% 52%;
 
-    --muted: 158 25% 95%;
-    --muted-foreground: 158 15% 40%;
+    --muted: 347 25% 95%;
+    --muted-foreground: 353 15% 40%;
 
-    /* Verde claro para acentos */
-    --accent: 120 40% 90%;
-    --accent-foreground: 158 64% 25%;
+    /* Borgonha claro para acentos */
+    --accent: 353 40% 90%;
+    --accent-foreground: 347 66% 52%;
 
     /* Vermelho para alertas médicos */
     --destructive: 0 84% 55%;
     --destructive-foreground: 0 0% 98%;
 
     /* Bordas suaves */
-    --border: 158 20% 88%;
-    --input: 158 20% 88%;
-    --ring: 158 64% 25%;
-
-    /* Gradientes amazônicos */
-    --gradient-primary: linear-gradient(135deg, hsl(var(--primary)), hsl(var(--primary-light)));
-    --gradient-secondary: linear-gradient(180deg, hsl(var(--accent)), hsl(var(--secondary)));
-    --gradient-hero: linear-gradient(135deg, hsl(var(--primary)) 0%, hsl(var(--primary-light)) 50%, hsl(var(--accent)) 100%);
+    --border: 353 20% 88%;
+    --input: 353 20% 88%;
+    --ring: 347 66% 52%;
 
     /* Sombras elegantes */
     --shadow-soft: 0 2px 8px hsl(var(--primary) / 0.08);
@@ -78,41 +103,34 @@ All colors MUST be HSL.
   }
 
   .dark {
-    /* AmazHealth Dark Mode - Noite Amazônica */
-    --background: 158 35% 8%;
-    --foreground: 120 25% 92%;
+    /* Storge Care Dark Mode */
+    --background: 353 35% 8%;
+    --foreground: 0 25% 92%;
 
-    --card: 158 30% 10%;
-    --card-foreground: 120 25% 92%;
+    --card: 353 30% 10%;
+    --card-foreground: 0 25% 92%;
 
-    --popover: 158 30% 10%;
-    --popover-foreground: 120 25% 92%;
+    --popover: 353 30% 10%;
+    --popover-foreground: 0 25% 92%;
 
-    --primary: 158 55% 55%;
-    --primary-foreground: 158 35% 8%;
-    --primary-light: 158 45% 45%;
-    --primary-glow: 158 65% 65%;
+    --primary: 347 66% 57%;
+    --primary-foreground: 353 35% 8%;
 
-    --secondary: 195 40% 15%;
-    --secondary-foreground: 120 25% 92%;
+    --secondary: 0 0% 15%;
+    --secondary-foreground: 0 25% 92%;
 
-    --muted: 158 20% 15%;
-    --muted-foreground: 158 15% 65%;
+    --muted: 353 20% 15%;
+    --muted-foreground: 353 15% 65%;
 
-    --accent: 120 30% 20%;
-    --accent-foreground: 120 25% 92%;
+    --accent: 353 30% 20%;
+    --accent-foreground: 0 25% 92%;
 
     --destructive: 0 75% 50%;
-    --destructive-foreground: 120 25% 92%;
+    --destructive-foreground: 0 25% 92%;
 
-    --border: 158 25% 18%;
-    --input: 158 25% 18%;
-    --ring: 158 55% 55%;
-
-    /* Gradientes noturnos */
-    --gradient-primary: linear-gradient(135deg, hsl(var(--primary)), hsl(var(--primary-glow)));
-    --gradient-secondary: linear-gradient(180deg, hsl(var(--accent)), hsl(var(--secondary)));
-    --gradient-hero: linear-gradient(135deg, hsl(var(--primary)) 0%, hsl(var(--primary-light)) 50%, hsl(var(--accent)) 100%);
+    --border: 353 25% 18%;
+    --input: 353 25% 18%;
+    --ring: 347 66% 57%;
 
     /* Sombras para modo escuro */
     --shadow-soft: 0 2px 8px hsl(0 0% 0% / 0.3);
@@ -136,5 +154,150 @@ All colors MUST be HSL.
 
   body {
     @apply bg-background text-foreground;
+  }
+}
+
+/* ============================================
+   SEMANTIC UTILITY CLASSES
+   Usage: .btn-primary, .badge-urgent, etc.
+   ============================================ */
+
+@layer components {
+  /* Primary Buttons (Rosa Storge - ações principais) */
+  .btn-primary {
+    @apply bg-storge-primary text-white hover:bg-storge-primary-hover;
+    @apply transition-colors duration-200;
+    @apply font-medium px-4 py-2 rounded-md;
+    @apply focus:outline-none focus:ring-2 focus:ring-storge-primary focus:ring-offset-2;
+  }
+
+  .btn-primary:disabled {
+    @apply opacity-50 cursor-not-allowed;
+  }
+
+  /* Urgent Buttons (Vermelho intenso - emergências) */
+  .btn-urgent {
+    @apply bg-storge-urgent-intense text-white hover:bg-storge-urgent-alert;
+    @apply transition-colors duration-200;
+    @apply font-medium px-4 py-2 rounded-md;
+    @apply focus:outline-none focus:ring-2 focus:ring-storge-urgent-intense focus:ring-offset-2;
+  }
+
+  /* Secondary Buttons (Rosa médio) */
+  .btn-secondary {
+    @apply bg-storge-secondary text-storge-text hover:bg-storge-secondary-hover;
+    @apply transition-colors duration-200;
+    @apply font-medium px-4 py-2 rounded-md;
+    @apply focus:outline-none focus:ring-2 focus:ring-storge-secondary focus:ring-offset-2;
+  }
+
+  /* Burgundy Buttons (Bordô escuro - ações de destaque) */
+  .btn-burgundy {
+    @apply bg-storge-burgundy text-white hover:bg-storge-burgundy-hover;
+    @apply transition-colors duration-200;
+    @apply font-medium px-4 py-2 rounded-md;
+    @apply focus:outline-none focus:ring-2 focus:ring-storge-burgundy focus:ring-offset-2;
+  }
+
+  /* Burgundy Outline Buttons (Bordô com borda e fundo branco) */
+  .btn-outline-burgundy {
+    @apply bg-white border-2 border-storge-burgundy text-storge-burgundy;
+    @apply hover:bg-storge-bg-light transition-colors duration-200;
+    @apply font-medium px-4 py-2 rounded-md;
+    @apply focus:outline-none focus:ring-2 focus:ring-storge-burgundy focus:ring-offset-2;
+  }
+
+  /* Burgundy Ghost Buttons (Transparente com hover rosa claro) */
+  .btn-ghost-burgundy {
+    @apply bg-transparent text-storge-burgundy;
+    @apply hover:bg-storge-bg-lighter transition-colors duration-200;
+    @apply font-medium px-4 py-2 rounded-md;
+    @apply focus:outline-none focus:ring-2 focus:ring-storge-burgundy focus:ring-offset-2;
+  }
+
+  /* Burgundy Text Links */
+  .link-burgundy {
+    @apply text-storge-burgundy hover:text-storge-primary;
+    @apply transition-colors duration-200;
+    @apply underline underline-offset-4;
+  }
+
+  /* Info Badges (Rosa médio) */
+  .badge-info {
+    @apply inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium;
+    @apply bg-storge-secondary text-storge-text;
+  }
+
+  /* Burgundy Badges (Bordô em fundo rosa claro) */
+  .badge-burgundy {
+    @apply inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium;
+    @apply bg-storge-bg-lighter text-storge-burgundy;
+  }
+
+  /* Urgent Badges (Vermelho intenso) */
+  .badge-urgent {
+    @apply inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium;
+    @apply bg-storge-urgent-intense text-white;
+  }
+
+  /* Alert Badges (Vermelho médio) */
+  .badge-alert {
+    @apply inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium;
+    @apply bg-storge-urgent-alert text-white;
+  }
+
+  /* Card Backgrounds */
+  .bg-card {
+    @apply bg-white rounded-lg border border-storge-border;
+  }
+
+  .bg-card-pink {
+    @apply bg-storge-bg-light rounded-lg border border-storge-border;
+  }
+
+  .bg-card-lighter {
+    @apply bg-storge-bg-lighter rounded-lg border border-storge-border;
+  }
+
+  /* Text Styles */
+  .text-brand {
+    @apply text-storge-primary;
+  }
+
+  .text-burgundy {
+    @apply text-storge-burgundy;
+  }
+
+  .text-urgent {
+    @apply text-storge-urgent-intense;
+  }
+
+  /* Link Styles */
+  .link-brand {
+    @apply text-storge-primary hover:text-storge-primary-hover;
+    @apply transition-colors duration-200;
+    @apply underline underline-offset-4;
+  }
+
+  /* Status Indicators */
+  .status-dot {
+    @apply inline-block w-2 h-2 rounded-full;
+  }
+
+  .status-dot-urgent {
+    @apply status-dot bg-storge-urgent-intense;
+  }
+
+  .status-dot-info {
+    @apply status-dot bg-storge-secondary;
+  }
+
+  /* Section Backgrounds */
+  .bg-section-light {
+    @apply bg-storge-bg-light;
+  }
+
+  .bg-section-neutral {
+    @apply bg-storge-bg-neutral;
   }
 }

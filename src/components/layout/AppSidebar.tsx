@@ -10,8 +10,7 @@ import {
   CreditCard,
   UserPlus,
   TestTube,
-  Leaf,
-  Building
+  Building,
 } from "lucide-react";
 import {
   Sidebar,
@@ -24,95 +23,99 @@ import {
   SidebarMenuItem,
 } from "@/components/ui/sidebar";
 import { useIsMobile } from "@/hooks/use-mobile";
+import storgeCareLogo from "@/assets/storgeCare.svg";
 
 const navigationItems = [
   {
     title: "Dashboard",
     url: "/",
     icon: BarChart3,
-    group: "Principal"
+    group: "Principal",
   },
   {
     title: "Pacientes",
     url: "/patients",
     icon: Users,
-    group: "Atendimento"
+    group: "Atendimento",
   },
   {
     title: "Agendamentos",
     url: "/appointments",
     icon: Calendar,
-    group: "Atendimento"
+    group: "Atendimento",
   },
   {
     title: "Prontuários",
     url: "/medical-records",
     icon: FileText,
-    group: "Atendimento"
+    group: "Atendimento",
   },
   {
     title: "Consultas",
     url: "/consultations",
     icon: Stethoscope,
-    group: "Atendimento"
+    group: "Atendimento",
   },
   {
     title: "Gestão Hospitalar",
     url: "/hospital",
     icon: Building,
-    group: "Hospitalização"
+    group: "Hospitalização",
   },
   {
     title: "Internação",
     url: "/admissions",
     icon: BedDouble,
-    group: "Hospitalização"
+    group: "Hospitalização",
   },
   {
     title: "Laboratório",
     url: "/laboratory",
     icon: TestTube,
-    group: "Exames"
+    group: "Exames",
   },
   {
     title: "Farmácia",
     url: "/pharmacy",
     icon: Pill,
-    group: "Medicamentos"
+    group: "Medicamentos",
   },
   {
     title: "Faturamento",
     url: "/billing",
     icon: CreditCard,
-    group: "Financeiro"
+    group: "Financeiro",
   },
   {
     title: "Relatórios",
     url: "/reports",
     icon: BarChart3,
-    group: "Gestão"
+    group: "Gestão",
   },
   {
     title: "Equipe",
     url: "/staff",
     icon: Users,
-    group: "Gestão"
+    group: "Gestão",
   },
   {
     title: "Usuários",
     url: "/users",
     icon: UserPlus,
-    group: "Gestão"
-  }
+    group: "Gestão",
+  },
 ];
 
-const groupedItems = navigationItems.reduce((acc, item) => {
-  if (!acc[item.group]) {
-    acc[item.group] = [];
-  }
-  acc[item.group].push(item);
-  return acc;
-}, {} as Record<string, typeof navigationItems>);
+const groupedItems = navigationItems.reduce(
+  (acc, item) => {
+    if (!acc[item.group]) {
+      acc[item.group] = [];
+    }
+    acc[item.group].push(item);
+    return acc;
+  },
+  {} as Record<string, typeof navigationItems>,
+);
 
 export function AppSidebar() {
   const isMobile = useIsMobile();
@@ -126,28 +129,24 @@ export function AppSidebar() {
   };
 
   return (
-    <Sidebar
-      className="w-64"
-      collapsible={isMobile ? "offcanvas" : "none"}
-    >
+    <Sidebar className="w-64" collapsible={isMobile ? "offcanvas" : "none"}>
       <SidebarContent>
         {/* Logo/Brand */}
         <div className="p-4 border-b">
-          <div className="flex items-center gap-3">
-            <div className="p-2 bg-gradient-primary rounded-lg">
-              <Leaf className="h-6 w-6 text-white" />
-            </div>
-              <div>
-                <h1 className="text-lg font-bold text-primary">AmazHealth</h1>
-                <p className="text-xs text-muted-foreground">Sistema Hospitalar</p>
-              </div>
+          <div className="flex items-center justify-center">
+            <img
+              src={storgeCareLogo}
+              alt="Storge Care"
+              className="h-8 w-auto"
+            />
           </div>
         </div>
 
         {/* Navigation Groups */}
         {Object.entries(groupedItems).map(([groupName, items]) => (
-          <SidebarGroup key={groupName}>
-            <SidebarGroupLabel className="text-primary font-semibold">
+          <SidebarGroup key={groupName} className="mt-6 mb-2">
+            {/* HEADER DO MENU: Bordô + bold + xs + uppercase + tracking */}
+            <SidebarGroupLabel className="text-[#8B142B] font-bold text-xs uppercase tracking-wide">
               {groupName}
             </SidebarGroupLabel>
             <SidebarGroupContent>
@@ -158,10 +157,20 @@ export function AppSidebar() {
                       asChild
                       isActive={isActive(item.url)}
                       tooltip={item.title}
-                      className={isActive(item.url) ? "bg-primary text-primary-foreground shadow-medium hover:bg-primary hover:text-primary-foreground" : ""}
+                      className={
+                        isActive(item.url)
+                          ? "bg-[#FAE0EE] border-l-4 border-[#8B142B] text-[#8B142B] font-semibold hover:bg-gray-50 hover:text-gray-900"
+                          : "text-gray-600 font-medium hover:bg-gray-50 hover:text-gray-900"
+                      }
                     >
-                      <NavLink to={item.url}>
-                        <item.icon className="h-5 w-5 flex-shrink-0" />
+                      <NavLink
+                        to={item.url}
+                        className="flex items-center gap-3"
+                      >
+                        {/* Ícone: cinza padrão ou rosa primary se ativo */}
+                        <item.icon
+                          className={`h-5 w-5 flex-shrink-0 ${isActive(item.url) ? "text-[#000]" : "text-gray-400"}`}
+                        />
                         <span>{item.title}</span>
                       </NavLink>
                     </SidebarMenuButton>
@@ -174,12 +183,11 @@ export function AppSidebar() {
 
         {/* Quick Action */}
         <div className="p-4 mt-auto">
-          <div className="bg-gradient-hero p-4 rounded-lg text-white">
+          <div className="bg-[#DF445F] p-4 rounded-lg text-white">
             <UserPlus className="h-6 w-6 mb-2" />
-            <h3 className="font-semibold text-sm">Novo Paciente</h3>
-            <p className="text-xs opacity-90 mb-3">
-              Cadastrar rapidamente
-            </p>
+            {/* Título: branco + semibold */}
+            <h3 className="font-semibold text-sm text-white">Novo Paciente</h3>
+            <p className="text-xs opacity-90 mb-3">Cadastrar rapidamente</p>
             <button className="w-full bg-white/20 hover:bg-white/30 rounded-md py-2 px-3 text-xs font-medium transition-colors">
               Cadastrar
             </button>

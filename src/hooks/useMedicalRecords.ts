@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
-import { supabase } from '@/integrations/supabase/client';
 import { useToast } from '@/hooks/use-toast';
+import { mockMedicalRecords, mockPatients, mockStaff } from '@/lib/mockData';
 
 export interface MedicalRecord {
   id: string;
@@ -59,25 +59,17 @@ export const useMedicalRecords = () => {
       setLoading(true);
       setError(null);
 
-      const { data, error } = await supabase
-        .from('medical_records')
-        .select(`
-          *,
-          patient:patients(first_name, last_name, patient_code),
-          doctor:staff(first_name, last_name, staff_code)
-        `)
-        .order('record_date', { ascending: false });
+      // Simular delay de rede
+      await new Promise(resolve => setTimeout(resolve, 600));
 
-      if (error) {
-        throw error;
-      }
+      // Usar dados mockados
+      setRecords(mockMedicalRecords);
 
-      setRecords(data || []);
     } catch (err) {
       const errorMessage = err instanceof Error ? err.message : 'Failed to fetch medical records';
       setError(errorMessage);
       toast({
-        title: "Error",
+        title: "Erro",
         description: errorMessage,
         variant: "destructive",
       });
@@ -90,33 +82,44 @@ export const useMedicalRecords = () => {
     try {
       setError(null);
 
-      const { data, error } = await supabase
-        .from('medical_records')
-        .insert([recordData])
-        .select(`
-          *,
-          patient:patients(first_name, last_name, patient_code),
-          doctor:staff(first_name, last_name, staff_code)
-        `)
-        .single();
+      // Simular delay de rede
+      await new Promise(resolve => setTimeout(resolve, 500));
 
-      if (error) {
-        throw error;
-      }
+      const patient = mockPatients.find(p => p.id === recordData.patient_id);
+      const doctor = mockStaff.find(s => s.id === recordData.doctor_id);
 
-      setRecords(prev => [data, ...prev]);
-      
+      const newRecord: MedicalRecord = {
+        ...recordData,
+        id: Date.now().toString(),
+        visit_id: recordData.visit_id || `VIS${Date.now()}`,
+        record_date: new Date().toISOString(),
+        created_at: new Date().toISOString(),
+        updated_at: new Date().toISOString(),
+        patient: patient ? {
+          first_name: patient.first_name,
+          last_name: patient.last_name,
+          patient_code: patient.patient_code
+        } : undefined,
+        doctor: doctor ? {
+          first_name: doctor.first_name,
+          last_name: doctor.last_name,
+          staff_code: doctor.registration_number
+        } : undefined
+      };
+
+      setRecords(prev => [newRecord, ...prev]);
+
       toast({
-        title: "Success",
-        description: "Medical record created successfully",
+        title: "Sucesso",
+        description: "Prontuário criado com sucesso!",
       });
 
-      return data;
+      return newRecord;
     } catch (err) {
       const errorMessage = err instanceof Error ? err.message : 'Failed to create medical record';
       setError(errorMessage);
       toast({
-        title: "Error",
+        title: "Erro",
         description: errorMessage,
         variant: "destructive",
       });

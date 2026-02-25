@@ -13,7 +13,7 @@ const statusColors = {
   "completed": "bg-emerald-500/10 text-emerald-700 border-emerald-200",
   "in_progress": "bg-blue-500/10 text-blue-700 border-blue-200",
   "scheduled": "bg-amber-500/10 text-amber-700 border-amber-200",
-  "cancelled": "bg-red-500/10 text-red-700 border-red-200"
+  "cancelled": "bg-storge-urgent-alert/10 text-storge-urgent-alert border-storge-urgent-alert/20"
 };
 
 const statusLabels = {

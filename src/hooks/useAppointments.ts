@@ -1,33 +1,6 @@
 import { useState, useEffect } from 'react';
-import { supabase } from '@/integrations/supabase/client';
 import { useToast } from '@/hooks/use-toast';
-
-export interface Appointment {
-  id: string;
-  appointment_code: string;
-  patient_id: string;
-  doctor_id: string;
-  type: string;
-  status: string;
-  scheduled_date: string;
-  duration_minutes: number;
-  notes?: string;
-  reason: string;
-  created_at: string;
-  updated_at: string;
-  // Relations
-  patient?: {
-    first_name: string;
-    last_name: string;
-    date_of_birth: string;
-    phone?: string;
-  };
-  doctor?: {
-    first_name: string;
-    last_name: string;
-    specialization?: string;
-  };
-}
+import { mockAppointments, mockStaff, mockPatients, type Appointment } from '@/lib/mockData';
 
 export function useAppointments() {
   const [appointments, setAppointments] = useState<Appointment[]>([]);
@@ -37,17 +10,12 @@ export function useAppointments() {
   const fetchAppointments = async () => {
     try {
       setLoading(true);
-      const { data, error } = await supabase
-        .from('appointments')
-        .select(`
-          *,
-          patient:patients(first_name, last_name, date_of_birth, phone),
-          doctor:staff(first_name, last_name, specialization)
-        `)
-        .order('scheduled_date', { ascending: true });
 
-      if (error) throw error;
-      setAppointments(data || []);
+      // Simular delay de rede
+      await new Promise(resolve => setTimeout(resolve, 600));
+
+      // Usar dados mockados
+      setAppointments(mockAppointments);
     } catch (error: any) {
       console.error('Error fetching appointments:', error);
       toast({
@@ -62,28 +30,41 @@ export function useAppointments() {
 
   const addAppointment = async (appointmentData: Omit<Appointment, 'id' | 'created_at' | 'updated_at' | 'appointment_code' | 'patient' | 'doctor'>) => {
     try {
+      // Simular delay de rede
+      await new Promise(resolve => setTimeout(resolve, 500));
+
       // Generate appointment code
       const appointmentCode = `APT${Date.now()}`;
-      
-      const { data, error } = await supabase
-        .from('appointments')
-        .insert([{ ...appointmentData, appointment_code: appointmentCode }])
-        .select(`
-          *,
-          patient:patients(first_name, last_name, date_of_birth, phone),
-          doctor:staff(first_name, last_name, specialization)
-        `)
-        .single();
 
-      if (error) throw error;
+      const patient = mockPatients.find(p => p.id === appointmentData.patient_id);
+      const doctor = mockStaff.find(s => s.id === appointmentData.doctor_id);
 
-      setAppointments(prev => [data, ...prev]);
+      const newAppointment: Appointment = {
+        ...appointmentData,
+        id: Date.now().toString(),
+        appointment_code: appointmentCode,
+        created_at: new Date().toISOString(),
+        updated_at: new Date().toISOString(),
+        patient: patient ? {
+          first_name: patient.first_name,
+          last_name: patient.last_name,
+          date_of_birth: patient.date_of_birth,
+          phone: patient.phone
+        } : undefined,
+        doctor: doctor ? {
+          first_name: doctor.first_name,
+          last_name: doctor.last_name,
+          specialization: doctor.specialization
+        } : undefined
+      };
+
+      setAppointments(prev => [newAppointment, ...prev]);
       toast({
         title: "Sucesso",
         description: "Agendamento criado com sucesso!",
       });
-      
-      return data;
+
+      return newAppointment;
     } catch (error: any) {
       console.error('Error adding appointment:', error);
       toast({
@@ -97,26 +78,20 @@ export function useAppointments() {
 
   const updateAppointmentStatus = async (id: string, status: string) => {
     try {
-      const { data, error } = await supabase
-        .from('appointments')
-        .update({ status })
-        .eq('id', id)
-        .select(`
-          *,
-          patient:patients(first_name, last_name, date_of_birth, phone),
-          doctor:staff(first_name, last_name, specialization)
-        `)
-        .single();
+      // Simular delay de rede
+      await new Promise(resolve => setTimeout(resolve, 500));
 
-      if (error) throw error;
+      const updatedAppointments = appointments.map(a =>
+        a.id === id ? { ...a, status, updated_at: new Date().toISOString() } : a
+      );
 
-      setAppointments(prev => prev.map(a => a.id === id ? data : a));
+      setAppointments(updatedAppointments);
       toast({
         title: "Sucesso",
         description: "Status do agendamento atualizado!",
       });
-      
-      return data;
+
+      return updatedAppointments.find(a => a.id === id)!;
     } catch (error: any) {
       console.error('Error updating appointment:', error);
       toast({

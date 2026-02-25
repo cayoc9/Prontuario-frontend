@@ -45,10 +45,10 @@ export function PatientStats({ patients }: PatientStatsProps) {
       <Card>
         <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
           <CardTitle className="text-sm font-medium">Pacientes Inativos</CardTitle>
-          <AlertTriangle className="h-4 w-4 text-red-600" />
+          <AlertTriangle className="h-4 w-4 text-storge-urgent-intense" />
         </CardHeader>
         <CardContent>
-          <div className="text-2xl font-bold text-red-600">{stats.inativos}</div>
+          <div className="text-2xl font-bold text-storge-urgent-intense">{stats.inativos}</div>
           <p className="text-xs text-muted-foreground">sem atividade recente</p>
         </CardContent>
       </Card>

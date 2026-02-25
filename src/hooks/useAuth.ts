@@ -1,6 +1,5 @@
 import { useState, useEffect } from 'react';
 import { toast } from 'sonner';
-import { authService, AuthResponse } from '@/services/authService';
 
 interface User {
   id: string;
@@ -9,6 +8,14 @@ interface User {
   fullName: string;
   organizationId: string;
   organizationName: string;
+}
+
+interface AuthResponse {
+  accessToken: string;
+  refreshToken: string;
+  tokenType: string;
+  expiresIn: number;
+  user: User;
 }
 
 export function useAuth() {
@@ -29,22 +36,38 @@ export function useAuth() {
   const signIn = async (login: string, password: string, organizationId: string) => {
     try {
       setLoading(true);
-      const response: AuthResponse = await authService.login({
-        login,
-        password,
-        organizationId,
-      });
+
+      // Simular delay de rede
+      await new Promise(resolve => setTimeout(resolve, 800));
+
+      // Mock de login - aceita qualquer credencial para desenvolvimento
+      const mockUser: User = {
+        id: '1',
+        username: login.includes('@') ? login.split('@')[0] : login,
+        email: login.includes('@') ? login : `${login}@storgecare.com`,
+        fullName: 'Dr. João Silva',
+        organizationId: organizationId || 'org-001',
+        organizationName: 'Storge Care Hospital'
+      };
+
+      const mockResponse: AuthResponse = {
+        accessToken: `mock-token-${Date.now()}`,
+        refreshToken: `mock-refresh-${Date.now()}`,
+        tokenType: 'Bearer',
+        expiresIn: 3600,
+        user: mockUser
+      };
 
       // Salva tokens e user no localStorage
-      localStorage.setItem('accessToken', response.accessToken);
-      localStorage.setItem('refreshToken', response.refreshToken);
-      localStorage.setItem('user', JSON.stringify(response.user));
+      localStorage.setItem('accessToken', mockResponse.accessToken);
+      localStorage.setItem('refreshToken', mockResponse.refreshToken);
+      localStorage.setItem('user', JSON.stringify(mockResponse.user));
 
-      setUser(response.user);
+      setUser(mockResponse.user);
       toast.success('Login realizado com sucesso!');
       return { error: null };
     } catch (error: any) {
-      const message = error.response?.data?.message || 'Erro ao fazer login';
+      const message = error.message || 'Erro ao fazer login';
       toast.error(message);
       return { error };
     } finally {
@@ -62,25 +85,38 @@ export function useAuth() {
   ) => {
     try {
       setLoading(true);
-      const response: AuthResponse = await authService.register({
+
+      // Simular delay de rede
+      await new Promise(resolve => setTimeout(resolve, 800));
+
+      // Mock de cadastro
+      const mockUser: User = {
+        id: Date.now().toString(),
         username,
         email,
-        password,
-        registrationNumber,
         fullName,
-        area,
-      });
+        organizationId: 'org-001',
+        organizationName: 'Storge Care Hospital'
+      };
+
+      const mockResponse: AuthResponse = {
+        accessToken: `mock-token-${Date.now()}`,
+        refreshToken: `mock-refresh-${Date.now()}`,
+        tokenType: 'Bearer',
+        expiresIn: 3600,
+        user: mockUser
+      };
 
       // Salva tokens e user no localStorage
-      localStorage.setItem('accessToken', response.accessToken);
-      localStorage.setItem('refreshToken', response.refreshToken);
-      localStorage.setItem('user', JSON.stringify(response.user));
+      localStorage.setItem('accessToken', mockResponse.accessToken);
+      localStorage.setItem('refreshToken', mockResponse.refreshToken);
+      localStorage.setItem('user', JSON.stringify(mockResponse.user));
 
-      setUser(response.user);
+      setUser(mockResponse.user);
       toast.success('Cadastro realizado com sucesso!');
       return { error: null };
     } catch (error: any) {
-      const message = error.response?.data?.message || 'Erro ao criar conta';
+      const message = error.message || 'Erro ao criar conta';
       toast.error(message);
       return { error };
     } finally {
@@ -91,9 +127,9 @@ export function useAuth() {
   const signOut = async () => {
     try {
       setLoading(true);
-      if (user) {
-        await authService.logout(user.id);
-      }
+
+      // Simular delay de rede
+      await new Promise(resolve => setTimeout(resolve, 300));
 
       // Limpa localStorage
       localStorage.removeItem('accessToken');

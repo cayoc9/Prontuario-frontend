@@ -203,7 +203,7 @@ export default function Hospital() {
   const getStatusBadge = (status: string) => {
     switch (status) {
       case 'available':
-        return <Badge variant="default" className="bg-green-100 text-green-800">Disponível</Badge>;
+        return <Badge variant="default" className="bg-primary/10 text-primary">Disponível</Badge>;
       case 'occupied':
         return <Badge variant="destructive">Ocupado</Badge>;
       case 'maintenance':
@@ -247,7 +247,7 @@ export default function Hospital() {
             <ArrowUpDown className="h-4 w-4 mr-2" />
             Transferir Paciente
           </Button>
-          <Button className="bg-gradient-primary">
+          <Button className="bg-primary">
             <UserPlus className="h-4 w-4 mr-2" />
             Nova Internação
           </Button>
@@ -287,7 +287,7 @@ export default function Hospital() {
             <CardTitle className="text-sm font-medium text-muted-foreground">
               Leitos Disponíveis
             </CardTitle>
-            <CheckCircle className="h-4 w-4 text-green-600" />
+            <CheckCircle className="h-4 w-4 text-primary" />
           </CardHeader>
           <CardContent>
             <div className="text-2xl font-bold text-foreground">{stats.availableBeds}</div>
@@ -342,11 +342,11 @@ export default function Hospital() {
                   </div>
                   <div className="flex justify-between text-sm">
                     <span className="text-muted-foreground">Disponíveis:</span>
-                    <span className="font-medium text-green-600">{ward.availableBeds}</span>
+                    <span className="font-medium text-primary">{ward.availableBeds}</span>
                   </div>
                   <div className="w-full bg-muted rounded-full h-2">
                     <div 
-                      className="bg-gradient-primary h-2 rounded-full transition-all"
+                      className="bg-primary h-2 rounded-full transition-all"
                       style={{ width: `${getOccupancyRate(ward)}%` }}
                     />
                   </div>
@@ -533,7 +533,7 @@ export default function Hospital() {
             <CardContent>
               <div className="space-y-4">
                 <div className="flex items-center gap-3 p-3 rounded-lg border">
-                  <div className="p-2 bg-green-100 text-green-600 rounded-full">
+                  <div className="p-2 bg-primary/10 text-primary rounded-full">
                     <UserPlus className="h-4 w-4" />
                   </div>
                   <div className="flex-1">

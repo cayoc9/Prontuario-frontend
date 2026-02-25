@@ -14,7 +14,7 @@ const statusColors = {
   "collected": "bg-blue-500/10 text-blue-700 border-blue-200",
   "processing": "bg-blue-500/10 text-blue-700 border-blue-200",
   "completed": "bg-emerald-500/10 text-emerald-700 border-emerald-200",
-  "cancelled": "bg-red-500/10 text-red-700 border-red-200"
+  "cancelled": "bg-storge-urgent-alert/10 text-storge-urgent-alert border-storge-urgent-alert/20"
 };
 
 const statusLabels = {
@@ -27,7 +27,7 @@ const statusLabels = {
 
 const priorityColors = {
   "normal": "bg-gray-500/10 text-gray-700 border-gray-200",
-  "urgent": "bg-red-500/10 text-red-700 border-red-200",
+  "urgent": "bg-storge-urgent-alert/10 text-storge-urgent-alert border-storge-urgent-alert/20",
   "stat": "bg-purple-500/10 text-purple-700 border-purple-200"
 };
 
@@ -147,10 +147,10 @@ export default function Laboratory() {
         <Card>
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
             <CardTitle className="text-sm font-medium">Urgentes</CardTitle>
-            <AlertCircle className="h-4 w-4 text-red-600" />
+            <AlertCircle className="h-4 w-4 text-storge-urgent-intense" />
           </CardHeader>
           <CardContent>
-            <div className="text-2xl font-bold text-red-600">{stats.urgent}</div>
+            <div className="text-2xl font-bold text-storge-urgent-intense">{stats.urgent}</div>
             <p className="text-xs text-muted-foreground">prioridade alta</p>
           </CardContent>
         </Card>

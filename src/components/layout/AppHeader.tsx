@@ -11,6 +11,7 @@ import {
 } from "@/components/ui/dropdown-menu";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { useAuth } from "@/hooks/useAuth";
+import storgeRedLogo from "@/assets/storge-red.svg";
 
 export function AppHeader() {
   const { profile, signOut } = useAuth();
@@ -21,8 +22,15 @@ export function AppHeader() {
 
   return (
     <header className="h-14 border-b bg-card shadow-soft flex items-center px-4 gap-4">
-      <SidebarTrigger className="md:hidden" />
-      
+      <div className="flex items-center gap-3">
+        <SidebarTrigger className="md:hidden" />
+        <img
+          src={storgeRedLogo}
+          alt="Storge Care"
+          className="hidden md:block h-8 w-8"
+        />
+      </div>
+
       <div className="flex-1 flex items-center gap-4">
         <div className="relative max-w-sm flex-1">
           <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 h-4 w-4 text-muted-foreground" />

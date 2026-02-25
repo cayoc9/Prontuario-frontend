@@ -104,7 +104,7 @@ const medications = [
 const statusColors = {
   "Em estoque": "bg-emerald-500/10 text-emerald-700 border-emerald-200",
   "Estoque baixo": "bg-amber-500/10 text-amber-700 border-amber-200",
-  "Sem estoque": "bg-red-500/10 text-red-700 border-red-200",
+  "Sem estoque": "bg-storge-urgent-alert/10 text-storge-urgent-alert border-storge-urgent-alert/20",
   "Vence em breve": "bg-orange-500/10 text-orange-700 border-orange-200"
 };
 
@@ -198,10 +198,10 @@ export default function Pharmacy() {
         <Card>
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
             <CardTitle className="text-sm font-medium">Sem Estoque</CardTitle>
-            <Package className="h-4 w-4 text-red-600" />
+            <Package className="h-4 w-4 text-storge-urgent-intense" />
           </CardHeader>
           <CardContent>
-            <div className="text-2xl font-bold text-red-600">{stats.semEstoque}</div>
+            <div className="text-2xl font-bold text-storge-urgent-intense">{stats.semEstoque}</div>
             <p className="text-xs text-muted-foreground">indisponíveis</p>
           </CardContent>
         </Card>

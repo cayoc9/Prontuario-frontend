@@ -1,29 +1,6 @@
 import { useState, useEffect } from 'react';
-import { supabase } from '@/integrations/supabase/client';
 import { useToast } from '@/hooks/use-toast';
-
-export interface Patient {
-  id: string;
-  first_name: string;
-  last_name: string;
-  date_of_birth: string;
-  gender: string;
-  phone?: string;
-  email?: string;
-  address?: string;
-  city?: string;
-  state?: string;
-  zip_code?: string;
-  emergency_contact_name?: string;
-  emergency_contact_phone?: string;
-  blood_type?: string;
-  allergies?: string;
-  medical_history?: string;
-  patient_code: string;
-  status: string;
-  created_at: string;
-  updated_at: string;
-}
+import { mockPatients, type Patient } from '@/lib/mockData';
 
 export function usePatients() {
   const [patients, setPatients] = useState<Patient[]>([]);
@@ -33,13 +10,12 @@ export function usePatients() {
   const fetchPatients = async () => {
     try {
       setLoading(true);
-      const { data, error } = await supabase
-        .from('patients')
-        .select('*')
-        .order('created_at', { ascending: false });
 
-      if (error) throw error;
-      setPatients(data || []);
+      // Simular delay de rede
+      await new Promise(resolve => setTimeout(resolve, 600));
+
+      // Usar dados mockados
+      setPatients(mockPatients);
     } catch (error: any) {
       console.error('Error fetching patients:', error);
       toast({
@@ -54,24 +30,26 @@ export function usePatients() {
 
   const addPatient = async (patientData: Omit<Patient, 'id' | 'created_at' | 'updated_at' | 'patient_code'>) => {
     try {
+      // Simular delay de rede
+      await new Promise(resolve => setTimeout(resolve, 500));
+
       // Generate patient code
       const patientCode = `PAT${Date.now()}`;
-      
-      const { data, error } = await supabase
-        .from('patients')
-        .insert([{ ...patientData, patient_code: patientCode }])
-        .select()
-        .single();
+      const newPatient: Patient = {
+        ...patientData,
+        id: Date.now().toString(),
+        patient_code: patientCode,
+        created_at: new Date().toISOString(),
+        updated_at: new Date().toISOString()
+      };
 
-      if (error) throw error;
-
-      setPatients(prev => [data, ...prev]);
+      setPatients(prev => [newPatient, ...prev]);
       toast({
         title: "Sucesso",
         description: "Paciente cadastrado com sucesso!",
       });
-      
-      return data;
+
+      return newPatient;
     } catch (error: any) {
       console.error('Error adding patient:', error);
       toast({
@@ -85,22 +63,22 @@ export function usePatients() {
 
   const updatePatient = async (id: string, updates: Partial<Patient>) => {
     try {
-      const { data, error } = await supabase
-        .from('patients')
-        .update(updates)
-        .eq('id', id)
-        .select()
-        .single();
+      // Simular delay de rede
+      await new Promise(resolve => setTimeout(resolve, 500));
 
-      if (error) throw error;
+      const updatedPatient = {
+        ...patients.find(p => p.id === id),
+        ...updates,
+        updated_at: new Date().toISOString()
+      } as Patient;
 
-      setPatients(prev => prev.map(p => p.id === id ? data : p));
+      setPatients(prev => prev.map(p => p.id === id ? updatedPatient : p));
       toast({
         title: "Sucesso",
         description: "Paciente atualizado com sucesso!",
       });
-      
-      return data;
+
+      return updatedPatient;
     } catch (error: any) {
       console.error('Error updating patient:', error);
       toast({
@@ -114,12 +92,8 @@ export function usePatients() {
 
   const deletePatient = async (id: string) => {
     try {
-      const { error } = await supabase
-        .from('patients')
-        .delete()
-        .eq('id', id);
-
-      if (error) throw error;
+      // Simular delay de rede
+      await new Promise(resolve => setTimeout(resolve, 500));
 
       setPatients(prev => prev.filter(p => p.id !== id));
       toast({

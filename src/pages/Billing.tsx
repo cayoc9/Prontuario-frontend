@@ -12,7 +12,7 @@ import { useBillsManagement } from "@/hooks/useBillsManagement";
 const statusColors = {
   "paid": "bg-emerald-500/10 text-emerald-700 border-emerald-200",
   "pending": "bg-yellow-500/10 text-yellow-700 border-yellow-200",
-  "overdue": "bg-red-500/10 text-red-700 border-red-200",
+  "overdue": "bg-storge-urgent-alert/10 text-storge-urgent-alert border-storge-urgent-alert/20",
   "cancelled": "bg-gray-500/10 text-gray-700 border-gray-200",
   "partial": "bg-blue-500/10 text-blue-700 border-blue-200"
 };
@@ -160,10 +160,10 @@ export default function Billing() {
         <Card>
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
             <CardTitle className="text-sm font-medium">Vencidas</CardTitle>
-            <AlertCircle className="h-4 w-4 text-red-600" />
+            <AlertCircle className="h-4 w-4 text-storge-urgent-intense" />
           </CardHeader>
           <CardContent>
-            <div className="text-2xl font-bold text-red-600">{stats.vencidos}</div>
+            <div className="text-2xl font-bold text-storge-urgent-intense">{stats.vencidos}</div>
             <p className="text-xs text-muted-foreground">em atraso</p>
           </CardContent>
         </Card>
@@ -261,7 +261,7 @@ export default function Billing() {
                       <TableCell className="font-semibold">
                         {formatCurrency(bill.total_amount)}
                       </TableCell>
-                      <TableCell className="text-red-600">
+                      <TableCell className="text-storge-urgent-intense">
                         {bill.discount_amount > 0 ? `-${formatCurrency(bill.discount_amount)}` : "-"}
                       </TableCell>
                       <TableCell className="font-bold text-emerald-600">
